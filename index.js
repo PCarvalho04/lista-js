@@ -28,11 +28,14 @@ const elevarPotencia = (base, expoente) => {
 } 
 
 const calcularAreaRetangulo = (largura, altura) => {
-  return largura * altura
+  return multiplicar(largura, altura)
 }
 
 const verificarParOuImpar = (numero) => {
-  return numero % 2 === 0 ? "par" : "ímpar"
+   if (numero % 2 === 0) { 
+    return "par"
+   }
+    return "ímpar"
 }
 
 const calcularRaizQuadrada = (numero) => {
@@ -40,9 +43,13 @@ const calcularRaizQuadrada = (numero) => {
 }
 
 const calcularHipotenusa = (cateto1, cateto2) => {
-  return Math.sqrt(Math.pow(cateto1, 2) + Math.pow(cateto2, 2))
+  const quadrado1 = elevarPotencia(cateto1, 2)
+  const quadrado2 = elevarPotencia(cateto2, 2)
+  const somaQuadrados = somar(quadrado1, quadrado2)
+  return calcularRaizQuadrada(somaQuadrados)
 }
 
+console.log(verificarParOuImpar(3))
 /**** Escreva o código acima ☝️******/
 
 //Não altere as linhas abaixo
